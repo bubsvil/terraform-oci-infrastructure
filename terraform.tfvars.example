@@ -1,0 +1,11 @@
+tenancy_ocid     = "ocid1.tenancy.oc1..xxxxxxxx"
+user_ocid        = "ocid1.user.oc1..xxxxxxxx"
+fingerprint      = "aa:bb:cc:dd"
+
+private_key_path = "C:/Users/SeuUsuario/.oci/oci_api_key.pem"
+
+region = "sa-saopaulo-1"
+
+project_name = "terraform-oci-foundation"
+
+owner = "Seu Nome"
