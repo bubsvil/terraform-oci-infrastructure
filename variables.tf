@@ -37,12 +37,34 @@ variable "project_name" {
 
   description = "Nome do projeto"
   type        = string
+  default     = "terraform-oci-infrastructure"
 
 }
 
 variable "owner" {
 
-  description = "Owner"
+  description = "Responsável pelo projeto"
+  type        = string
+
+}
+
+variable "environment" {
+
+  description = "Ambiente (dev, test ou prod)"
+  type        = string
+
+}
+
+variable "vcn_cidr_block" {
+
+  description = "Bloco CIDR da VCN"
+  type        = string
+
+}
+
+variable "subnet_cidr_block" {
+
+  description = "Bloco CIDR da Subnet"
   type        = string
 
 }

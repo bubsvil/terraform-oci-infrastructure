@@ -1,11 +1,15 @@
-output "project" {
+output "compartment_id" {
 
-  value = var.project_name
+  description = "Compartment ID"
+
+  value = module.compartment.id
 
 }
 
-output "region" {
+output "compartment_name" {
 
-  value = var.region
+  description = "Compartment Name"
+
+  value = module.compartment.name
 
 }
