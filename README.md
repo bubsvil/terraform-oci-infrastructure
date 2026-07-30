@@ -1,22 +1,209 @@
-# terraform-oci-infrastructure
-Este projeto nasceu de um desafio interno na Vivo para provisionar uma Landing Zone na OCI utilizando o Console e a OCI CLI. Como desafio pessoal, decidi recriar toda a infraestrutura com Terraform, aplicando IaC, modularização e boas práticas de arquitetura, segurança e governança.
+# Terraform OCI Infrastructure
 
-# Terraform OCI Foundation
+Landing Zone em Oracle Cloud Infrastructure (OCI) desenvolvida com Terraform, utilizando uma arquitetura modular e reutilizável.
 
-Landing Zone em Oracle Cloud Infrastructure utilizando Terraform.
+O projeto nasceu a partir de um desafio interno da Vivo, onde a proposta era criar uma Landing Zone manualmente pelo Console da OCI e utilizando a OCI CLI. Como forma de aprofundar meus estudos em Infrastructure as Code (IaC), decidi desenvolver toda a infraestrutura utilizando Terraform.
 
-## Arquitetura
+O objetivo é construir uma base sólida, organizada e preparada para evoluções futuras, mantendo um histórico de desenvolvimento por sprints.
 
-- Shared
-- DEV
-- TEST
-- PROD
+---
 
-## Tecnologias
+# Objetivo
 
+Provisionar uma Landing Zone básica na OCI utilizando Terraform, seguindo boas práticas de Infrastructure as Code.
+
+Nesta primeira versão o foco é criar um ambiente de desenvolvimento simples, contendo apenas os recursos necessários para atender ao desafio proposto, mas com uma arquitetura preparada para crescer conforme novas funcionalidades forem sendo implementadas.
+
+---
+
+# Arquitetura Atual
+
+Atualmente o projeto provisiona um único ambiente (**DEV**) contendo:
+
+- Compartment
+- Virtual Cloud Network (VCN)
+- Subnet
+- Máquina Virtual Linux
+
+Toda a infraestrutura é criada através de módulos Terraform reutilizáveis e seguindo uma convenção de nomenclatura padronizada.
+
+---
+
+# Arquitetura Prevista
+
+A estrutura foi planejada para evoluir gradualmente, permitindo adicionar novos recursos sem necessidade de grandes alterações na arquitetura.
+
+Evoluções previstas:
+
+- Ambiente TEST
+- Ambiente PROD
+- IAM (Grupos e Policies)
+- Network Security Groups (NSG)
+- Object Storage
+- OCI Vault
+- Bastion
+- OCI Container Instances
+- Load Balancer
+- Monitoramento
+- CI/CD
+- Remote State
+
+---
+
+# Estrutura do Projeto
+
+```text
+terraform-oci-infrastructure/
+
+├── environments/
+│   └── dev.tfvars
+│
+├── modules/
+│   ├── compartment/
+│   ├── network/
+│   └── compute/
+│
+├── .gitattributes
+├── .gitignore
+├── locals.tf
+├── main.tf
+├── outputs.tf
+├── providers.tf
+├── terraform.tfvars.example
+├── variables.tf
+├── versions.tf
+└── README.md
+```
+
+---
+
+# Convenção de Nomenclatura
+
+Todos os recursos seguem o padrão:
+
+```text
+recurso-ambiente
+```
+
+Exemplos:
+
+```text
+compartment-dev
+vcn-dev
+subnet-dev
+vm-dev-01
+```
+
+---
+
+# Tecnologias
+
+- Oracle Cloud Infrastructure (OCI)
 - Terraform
-- Oracle Cloud Infrastructure
+- Git
+- Visual Studio Code
 
-## Objetivo
+---
 
-Provisionar uma Landing Zone seguindo boas práticas de arquitetura, segurança e governança.
+# Roadmap
+
+## Sprint 1 — Bootstrap
+
+- Estrutura inicial do projeto
+- Configuração do Provider OCI
+- Organização em módulos
+- Versionamento Git
+- Configuração do ambiente Terraform
+
+**Status:** ✅ Concluído
+
+---
+
+## Sprint 2 — Compartments
+
+- Criação do Compartment DEV
+- Módulo reutilizável para Compartments
+- Outputs do ambiente
+
+**Status:** ✅ Concluído
+
+---
+
+## Sprint 3 — IAM
+
+Objetivo: aplicar o princípio de **Least Privilege**, permitindo que cada grupo tenha acesso apenas aos recursos necessários.
+
+Escopo:
+
+- Grupo `developers`
+- Policies para o ambiente DEV
+- Associação de usuários aos grupos
+
+**Status:** 🚧 Próxima Sprint
+
+---
+
+## Sprint 4 — Network
+
+- VCN
+- Internet Gateway
+- Route Table
+- Security List
+- Subnet
+
+**Status:** ⏳ Planejado
+
+---
+
+## Sprint 5 — Compute
+
+- Máquina Virtual Linux
+- SSH Key
+- Outputs (IP Público e Privado)
+
+**Status:** ⏳ Planejado
+
+---
+
+# Como executar
+
+Inicializar o projeto:
+
+```bash
+terraform init
+```
+
+Validar a configuração:
+
+```bash
+terraform validate
+```
+
+Gerar o plano de execução:
+
+```bash
+terraform plan -var-file="environments/dev.tfvars"
+```
+
+Provisionar a infraestrutura:
+
+```bash
+terraform apply -var-file="environments/dev.tfvars"
+```
+
+---
+
+# Próximos Passos
+
+- Implementar IAM seguindo o princípio de menor privilégio.
+- Provisionar a infraestrutura de rede.
+- Criar a máquina virtual Linux.
+- Evoluir a arquitetura para suportar novos ambientes e serviços nativos da OCI.
+
+---
+
+# Autor
+
+**Bruna Martins**
+
+Cloud Engineer | Terraform | Oracle Cloud Infrastructure | Azure
