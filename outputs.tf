@@ -13,3 +13,15 @@ output "compartment_name" {
   value = module.compartment.name
 
 }
+
+output "developers_group_id" {
+
+  value = module.iam.group_id
+
+}
+
+output "developers_policy_id" {
+
+  value = module.iam.policy_id
+
+}

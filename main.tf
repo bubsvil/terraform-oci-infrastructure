@@ -9,3 +9,14 @@ module "compartment" {
   description = "${upper(var.environment)} Environment"
 
 }
+
+module "iam" {
+
+  source = "./modules/iam"
+
+  tenancy_ocid  = var.tenancy_ocid
+  compartment_id = module.compartment.id
+  environment    = var.environment
+  user_ocid      = var.user_ocid
+
+}
