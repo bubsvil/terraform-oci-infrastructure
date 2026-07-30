@@ -21,6 +21,7 @@ Nesta primeira versão o foco é criar um ambiente de desenvolvimento simples, c
 Atualmente o projeto provisiona um único ambiente (**DEV**) contendo:
 
 - Compartment
+- IAM (Grupos e Policies)
 - Virtual Cloud Network (VCN)
 - Subnet
 - Máquina Virtual Linux
@@ -37,7 +38,6 @@ Evoluções previstas:
 
 - Ambiente TEST
 - Ambiente PROD
-- IAM (Grupos e Policies)
 - Network Security Groups (NSG)
 - Object Storage
 - OCI Vault
@@ -139,7 +139,7 @@ Escopo:
 - Policies para o ambiente DEV
 - Associação de usuários aos grupos
 
-**Status:** 🚧 Próxima Sprint
+**Status:** ✅ Concluído
 
 ---
 
@@ -151,7 +151,7 @@ Escopo:
 - Security List
 - Subnet
 
-**Status:** ⏳ Planejado
+**Status:** 🚧 Próxima Sprint
 
 ---
 
