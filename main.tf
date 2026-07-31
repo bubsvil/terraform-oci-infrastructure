@@ -34,3 +34,23 @@ module "network" {
   subnet_cidr_block = var.subnet_cidr_block
 
 }
+
+module "compute" {
+
+  source = "./modules/compute"
+
+  tenancy_ocid = var.tenancy_ocid
+
+  compartment_id = module.compartment.id
+
+  subnet_id = module.network.subnet_id
+
+  environment = var.environment
+
+  ssh_public_key = file("C:/Users/Usuário/.ssh/id_rsa.pub")
+
+  instance_shape = var.instance_shape
+
+  boot_volume_size = var.boot_volume_size
+
+}

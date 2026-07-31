@@ -68,3 +68,19 @@ variable "subnet_cidr_block" {
   type        = string
 
 }
+
+variable "instance_shape" {
+
+  description = "OCI Compute Shape"
+
+  type = string
+
+}
+
+variable "boot_volume_size" {
+
+  description = "Boot Volume Size"
+
+  type = number
+
+}
