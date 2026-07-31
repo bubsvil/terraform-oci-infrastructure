@@ -151,7 +151,7 @@ Escopo:
 - Security List
 - Subnet
 
-**Status:** 🚧 Próxima Sprint
+**Status:** ✅ Concluído
 
 ---
 
@@ -161,7 +161,8 @@ Escopo:
 - SSH Key
 - Outputs (IP Público e Privado)
 
-**Status:** ⏳ Planejado
+**Status:** 🚧 Próxima Sprint
+
 
 ---
 
@@ -195,8 +196,6 @@ terraform apply -var-file="environments/dev.tfvars"
 
 # Próximos Passos
 
-- Implementar IAM seguindo o princípio de menor privilégio.
-- Provisionar a infraestrutura de rede.
 - Criar a máquina virtual Linux.
 - Evoluir a arquitetura para suportar novos ambientes e serviços nativos da OCI.
 
