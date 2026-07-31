@@ -55,3 +55,21 @@ output "private_ip" {
   value = module.compute.private_ip
 
 }
+
+output "bucket_name" {
+
+  value = module.storage.bucket_name
+
+}
+
+output "bucket_namespace" {
+
+  value = module.storage.bucket_namespace
+
+}
+
+output "uploaded_object" {
+
+  value = module.storage.object_name
+
+}

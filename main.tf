@@ -54,3 +54,21 @@ module "compute" {
   boot_volume_size = var.boot_volume_size
 
 }
+
+module "storage" {
+
+  source = "./modules/storage"
+
+  tenancy_ocid = var.tenancy_ocid
+
+  compartment_id = module.compartment.id
+
+  environment = var.environment
+
+  bucket_name = var.bucket_name
+
+  file_name = "architecture.png"
+
+  file_path = var.architecture_file
+
+}

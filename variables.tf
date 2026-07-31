@@ -84,3 +84,19 @@ variable "boot_volume_size" {
   type = number
 
 }
+
+variable "bucket_name" {
+
+  description = "Bucket Name"
+
+  type = string
+
+}
+
+variable "architecture_file" {
+
+  description = "Architecture Image"
+
+  type = string
+
+}

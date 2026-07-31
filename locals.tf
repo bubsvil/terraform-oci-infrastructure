@@ -33,4 +33,6 @@ locals {
 
   instance_name = "vm-${var.environment}-01"
 
+  bucket_name = "bucket-${var.environment}"
+
 }
