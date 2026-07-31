@@ -25,6 +25,7 @@ Atualmente o projeto provisiona um único ambiente (**DEV**) contendo:
 - Virtual Cloud Network (VCN)
 - Subnet
 - Máquina Virtual Linux
+- Bucket OCI Object Storage
 
 Toda a infraestrutura é criada através de módulos Terraform reutilizáveis e seguindo uma convenção de nomenclatura padronizada.
 
@@ -161,8 +162,18 @@ Escopo:
 - SSH Key
 - Outputs (IP Público e Privado)
 
-**Status:** 🚧 Próxima Sprint
+**Status:** ✅ Concluído
 
+
+---
+
+## Sprint 6 — Object Storage
+
+- Bucket Standard
+- Upload de arquivo para o Bucket
+- Outputs (Bucket Name, Namespace e Object Name)
+
+**Status:** 🚧 Próxima Sprint
 
 ---
 
@@ -196,7 +207,7 @@ terraform apply -var-file="environments/dev.tfvars"
 
 # Próximos Passos
 
-- Criar a máquina virtual Linux.
+- Bucket OCI Object Storage.
 - Evoluir a arquitetura para suportar novos ambientes e serviços nativos da OCI.
 
 ---
