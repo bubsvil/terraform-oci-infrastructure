@@ -15,9 +15,9 @@ variable "compartment_id" {
 }
 
 variable "user_ocid" {
-  
+
   description = "Usuário"
-  type = string
+  type        = string
 
 }
 

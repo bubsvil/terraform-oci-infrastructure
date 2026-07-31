@@ -25,3 +25,15 @@ output "developers_policy_id" {
   value = module.iam.policy_id
 
 }
+
+output "vcn_id" {
+
+  value = module.network.vcn_id
+
+}
+
+output "subnet_id" {
+
+  value = module.network.subnet_id
+
+}

@@ -2,14 +2,14 @@ locals {
 
   default_tags = {
 
-    Project   = var.project_name
-    Owner     = var.owner
-    ManagedBy = "Terraform"
+    Project     = var.project_name
+    Owner       = var.owner
+    ManagedBy   = "Terraform"
     Environment = upper(var.environment)
 
   }
 
- # Naming Convention
+  # Naming Convention
 
   compartment_name = "compartment-${var.environment}"
 
