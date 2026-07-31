@@ -56,16 +56,20 @@ Evoluções previstas:
 ```text
 terraform-oci-infrastructure/
 
+├── docs/
+|   └── architecture.png
+│
+│
 ├── environments/
 │   └── dev.tfvars
 │
 ├── modules/
 │   ├── compartment/
+│   ├── compute/
+│   ├── iam/
 │   ├── network/
-│   └── compute/
+│   └── storage/
 │
-├── .gitattributes
-├── .gitignore
 ├── locals.tf
 ├── main.tf
 ├── outputs.tf
@@ -73,7 +77,10 @@ terraform-oci-infrastructure/
 ├── terraform.tfvars.example
 ├── variables.tf
 ├── versions.tf
-└── README.md
+├── README.md
+├── LICENSE
+└── .gitignore
+
 ```
 
 ---
@@ -173,7 +180,7 @@ Escopo:
 - Upload de arquivo para o Bucket
 - Outputs (Bucket Name, Namespace e Object Name)
 
-**Status:** 🚧 Próxima Sprint
+**Status:** ✅ Concluído
 
 ---
 
@@ -207,8 +214,17 @@ terraform apply -var-file="environments/dev.tfvars"
 
 # Próximos Passos
 
-- Bucket OCI Object Storage.
-- Evoluir a arquitetura para suportar novos ambientes e serviços nativos da OCI.
+A primeira versão da Landing Zone foi concluída com sucesso.
+
+As próximas evoluções previstas incluem:
+
+- Segurança de Rede (NSG)
+- Gateways (Internet, NAT e Service Gateway)
+- OCI Bastion
+- Logging e Monitoring
+- Remote State em Object Storage
+- Ambientes TEST e PROD
+- Integração CI/CD
 
 ---
 
@@ -217,3 +233,17 @@ terraform apply -var-file="environments/dev.tfvars"
 **Bruna Martins**
 
 Cloud Engineer | Terraform | Oracle Cloud Infrastructure | Azure
+
+# Arquitetura
+
+![Arquitetura da Landing Zone](docs/architecture.png)
+
+**Versão Atual:** **v1.0.0**
+
+Primeira versão funcional da Landing Zone OCI contendo:
+
+- Compartments
+- IAM
+- Networking
+- Compute
+- Object Storage
